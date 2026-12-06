@@ -49,8 +49,8 @@ The program runs elevated (UAC) and enables `SeDebugPrivilege` at startup. It do
 
 | Build | Size | Requirements |
 |---|---:|---|
-| **Portable** (recommended) | ~59 MB | None — .NET runtime is bundled |
-| **Lite** | ~0.2 MB | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| **Portable** (recommended) | ~55 MB | None — .NET runtime is bundled |
+| **Lite** | ~2 MB | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
 
 Get the latest packages from the [Releases page](https://github.com/crabbycrabb1111/anykill/releases/latest):
 
