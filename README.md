@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/crabbycrabb1111/anykill/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/crabbycrabb1111/anykill?color=ff3b3b&label=release"></a>
+  <a href="https://github.com/crabbycrabb1111/anykill/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/crabbycrabb1111/anykill/actions/workflows/build.yml/badge.svg"></a>
   <a href="https://github.com/crabbycrabb1111/anykill/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/crabbycrabb1111/anykill/total?color=ff3b3b"></a>
   <img alt="Windows 10/11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
