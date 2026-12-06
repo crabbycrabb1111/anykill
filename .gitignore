@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+dist-standalone/
+*.zip
+SHA256SUMS.txt
+.tmp/
+.vs/
+*.user
+*.suo

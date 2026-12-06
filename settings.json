@@ -1,0 +1,10 @@
+{
+  "hotkey": "Ctrl+Alt+K",
+  "exitHotkey": "Ctrl+Alt+Shift+Q",
+  "sound": "assets/anykillersfx.mp3",
+  "video": "assets/antiany.mp4",
+  "volume": 100,
+  "muteVideo": true,
+  "allMonitors": true,
+  "log": true
+}

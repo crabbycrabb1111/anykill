@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a crash, hotkey issue, media problem, or unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please check that you are running the latest release first.
+
+        Do not use this form for security vulnerabilities; use the private security advisory link instead.
+  - type: input
+    id: version
+    attributes:
+      label: KillAny version
+      description: Version shown in the release or file properties.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do before the problem appeared?
+      placeholder: |
+        1. Started KillAny as administrator
+        2. Pressed Ctrl+Alt+K
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: Optional. Paste the relevant lines from %LOCALAPPDATA%\KillAny\killany.log.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I am using the latest release.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
