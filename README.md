@@ -16,6 +16,10 @@
   A local Windows utility that plays a short SFX + fullscreen clip, then kills AnyDesk processes and stops its service.
 </p>
 
+<p align="center">
+  <a href="https://anykill-site.netlify.app/"><strong>Website</strong></a> — interactive field guide, sequence preview, and downloads. Source in <code>site/</code>.
+</p>
+
 > **Use only on machines you own or administer.** KillAny is a local process/service utility, not a remote-access backdoor. It does not connect to the network, install a kernel driver, or persist across reboots.
 
 ## Demo

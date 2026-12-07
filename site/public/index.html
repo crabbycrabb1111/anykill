@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KillAny — The panic button for AnyDesk</title>
+  <meta name="description" content="A local Windows kill switch for AnyDesk. One hotkey covers every screen, plays a short sequence, then stops AnyDesk processes and services. No driver, no telemetry, source included.">
+  <meta name="theme-color" content="#f2ede3">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://anykill-site.netlify.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KillAny">
+  <meta property="og:title" content="KillAny — The panic button for AnyDesk">
+  <meta property="og:description" content="One hotkey. Every screen covered. Seven seconds of noise, then AnyDesk is gone. A local Windows utility with no driver, no telemetry, and full source.">
+  <meta property="og:url" content="https://anykill-site.netlify.app/">
+  <meta property="og:image" content="https://anykill-site.netlify.app/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KillAny field guide cover: the panic button for AnyDesk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KillAny — The panic button for AnyDesk">
+  <meta name="twitter:description" content="One hotkey. Every screen covered. Seven seconds of noise, then AnyDesk is gone. Local, open source, no telemetry.">
+  <meta name="twitter:image" content="https://anykill-site.netlify.app/assets/img/og.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/js/init.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-fill" id="scroll-meter-fill"></span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="KillAny, back to top">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-word">KillAny</span>
+        <span class="brand-version">v1.1.0</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#tool">What it is</a>
+        <a href="#start">Quickstart</a>
+        <a href="#sequence">Sequence</a>
+        <a href="#verify">Verify</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-github" href="https://github.com/crabbycrabb1111/anykill" target="_blank" rel="noopener">GitHub
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="button button-primary button-small nav-download" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Windows 10 / 11 <span class="eyebrow-sep">·</span> Local utility <span class="eyebrow-sep">·</span> MIT</p>
+          <h1 id="hero-title">The panic button<br class="hero-break"> for <span class="accent">AnyDesk</span>.</h1>
+          <p class="hero-lede">When a remote session needs to end right now, press <strong>Ctrl + Alt + K</strong>. KillAny covers every screen, plays seven seconds of noise, and stops AnyDesk on the machine. Then it goes quiet again.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download" data-magnetic>Download v1.1.0
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            </a>
+            <a class="button button-ghost" href="https://github.com/crabbycrabb1111/anykill" target="_blank" rel="noopener">Read the source
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li>No driver</li>
+            <li>No service</li>
+            <li>No telemetry</li>
+            <li>Source in every archive</li>
+          </ul>
+        </div>
+
+        <figure class="hero-device">
+          <div class="monitor" id="preview">
+            <div class="monitor-bar">
+              <span class="monitor-tag"><span class="live-dot" aria-hidden="true"></span>Sequence preview</span>
+              <span class="monitor-spec">1280 × 720 / 7.6 s</span>
+            </div>
+
+            <div class="monitor-screen">
+              <video class="monitor-video" id="preview-video" poster="assets/media/poster.jpg" muted playsinline loop preload="metadata" aria-label="Preview of the KillAny default sequence">
+                <source src="assets/media/sequence.mp4" type="video/mp4">
+              </video>
+              <span class="screen-mark screen-mark-tl" aria-hidden="true"></span>
+              <span class="screen-mark screen-mark-tr" aria-hidden="true"></span>
+              <span class="screen-mark screen-mark-bl" aria-hidden="true"></span>
+              <span class="screen-mark screen-mark-br" aria-hidden="true"></span>
+              <span class="screen-glare" aria-hidden="true"></span>
+              <span class="screen-boot" aria-hidden="true"></span>
+              <span class="screen-flash" id="screen-flash" aria-hidden="true"></span>
+              <span class="monitor-cue" id="monitor-cue" aria-hidden="true">
+                <span class="monitor-cue-dot"></span>
+                <span id="monitor-cue-label">Play</span>
+              </span>
+            </div>
+
+            <div class="monitor-deck">
+              <button class="keycombo" id="play-sequence" type="button" aria-label="Play the sequence preview with sound">
+                <span class="keycap" data-keycap="ctrl">Ctrl</span>
+                <span class="key-plus" aria-hidden="true">+</span>
+                <span class="keycap" data-keycap="alt">Alt</span>
+                <span class="key-plus" aria-hidden="true">+</span>
+                <span class="keycap" data-keycap="k">K</span>
+                <span class="keycombo-label" id="play-label">Play preview</span>
+              </button>
+              <button class="deck-icon" id="fullscreen-button" type="button" aria-label="Play the sequence in fullscreen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+              </button>
+            </div>
+
+            <div class="monitor-tape">
+              <div class="tape-track" id="preview-tape" role="progressbar" aria-label="Sequence progress" aria-valuemin="0" aria-valuemax="8.5" aria-valuenow="0">
+                <span class="tape-fill" id="preview-progress"></span>
+                <span class="tape-killmark" aria-hidden="true"></span>
+              </div>
+              <div class="tape-labels" aria-hidden="true">
+                <span>00.0</span>
+                <span class="tape-kill">Kill 07.6</span>
+                <span>Exit 08.5</span>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="monitor-caption">
+            <span>Press the keys for sound. Ctrl + Alt + K works anywhere.</span>
+            <span class="caption-warn">Preview only — nothing on your machine is touched.</span>
+          </figcaption>
+
+          <audio id="preview-audio" src="assets/media/sequence-sfx.mp3" preload="metadata"></audio>
+          <span class="visually-hidden" id="preview-status" aria-live="polite"></span>
+        </figure>
+      </div>
+    </section>
+
+    <div class="spec-strip" aria-label="KillAny at a glance">
+      <div class="shell spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Platform</span>
+          <span class="spec-value">Windows 10–11 x64</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Kernel driver</span>
+          <span class="spec-value">None</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Network access</span>
+          <span class="spec-value">None</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Persistence</span>
+          <span class="spec-value">None</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Source code</span>
+          <span class="spec-value">Included / MIT</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="tool" aria-labelledby="tool-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">01</span>
+          <span class="rail-label">The tool</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="tool-title">A kill switch,<br>not a security boundary.</h2>
+            <p class="section-lede">KillAny does one specific job: it ends AnyDesk on the machine where it runs. It is not antivirus, not a firewall, and not a remote-access blocker. Knowing the difference is the whole point.</p>
+          </header>
+
+          <div class="ledger" data-reveal>
+            <article class="ledger-col ledger-do">
+              <h3><span class="ledger-mark" aria-hidden="true">+</span>What it does</h3>
+              <ul>
+                <li>Ends AnyDesk processes, including child processes.</li>
+                <li>Stops AnyDesk services, then sweeps four more times.</li>
+                <li>Covers the full virtual desktop, including second monitors.</li>
+                <li>Triggers from any app with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd>.</li>
+                <li>Runs offline, with no telemetry or update checks.</li>
+                <li>Ships with complete, buildable C# source.</li>
+              </ul>
+            </article>
+
+            <article class="ledger-col ledger-dont">
+              <h3><span class="ledger-mark" aria-hidden="true">−</span>What it does not</h3>
+              <ul>
+                <li>Block a new AnyDesk connection while it waits.</li>
+                <li>Uninstall AnyDesk or delete its files.</li>
+                <li>Survive Task Manager, a reboot, or a determined admin.</li>
+                <li>Install a service, driver, startup entry, or scheduled task.</li>
+                <li>Protect machines you do not own or administer.</li>
+                <li>Replace a firewall, EDR, or actual access policy.</li>
+              </ul>
+            </article>
+          </div>
+
+          <aside class="callout" data-reveal>
+            <span class="callout-mark" aria-hidden="true">!</span>
+            <p><strong>The honest part:</strong> if someone can reinstall or relaunch AnyDesk on the machine, they can come back. KillAny buys you a clean, fast exit — not a permanent wall.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">02</span>
+          <span class="rail-label">Quickstart</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="start-title">Ready before<br>you need it.</h2>
+            <p class="section-lede">Three steps, no installer, no account. The whole app lives in a folder you can delete when you are done with it.</p>
+          </header>
+
+          <ol class="steps">
+            <li class="step" data-reveal>
+              <div class="step-head">
+                <span class="step-num">01</span>
+                <span class="step-name">Download</span>
+              </div>
+              <h3>Get the archive.</h3>
+              <p>Portable is 55 MB and includes the .NET runtime. Lite is 2 MB and needs the .NET 10 Desktop Runtime. Both contain the same app and source.</p>
+              <p class="step-links">
+                <a href="https://github.com/crabbycrabb1111/anykill/releases/latest/download/KillAny-portable.zip">Portable ↓</a>
+                <a href="https://github.com/crabbycrabb1111/anykill/releases/latest/download/KillAny-lite.zip">Lite ↓</a>
+              </p>
+            </li>
+            <li class="step" data-reveal>
+              <div class="step-head">
+                <span class="step-num">02</span>
+                <span class="step-name">Unpack</span>
+              </div>
+              <h3>Extract it anywhere.</h3>
+              <p>Desktop, a USB stick, a tools folder. Keep <code>KillAny.exe</code>, <code>settings.json</code>, and the <code>assets</code> folder together.</p>
+            </li>
+            <li class="step" data-reveal>
+              <div class="step-head">
+                <span class="step-num">03</span>
+                <span class="step-name">Run</span>
+              </div>
+              <h3>Then forget about it.</h3>
+              <p>Right-click <code>KillAny.exe</code> → <strong>Run as administrator</strong>. It starts without a window. When you need it, press the keys:</p>
+              <p class="step-keys">
+                <kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>Alt</kbd><span aria-hidden="true">+</span><kbd>K</kbd>
+              </p>
+            </li>
+          </ol>
+
+          <aside class="callout callout-small">
+            <span class="callout-mark" aria-hidden="true">!</span>
+            <p><strong>SmartScreen warning?</strong> Expected: the build is unsigned. Check the hash, read the source, or compile it yourself. Everything you need is in the archive.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sequence" aria-labelledby="sequence-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">03</span>
+          <span class="rail-label">Sequence</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="sequence-title">Seven seconds of theater.<br>Then silence.</h2>
+            <p class="section-lede">The SFX is the master clock. The overlay follows the sound, the video follows the overlay, and the kill lands when the audio stops. Miss the sound file and the kill is instant.</p>
+          </header>
+
+          <ol class="sequence-timeline" data-watch>
+            <li class="sequence-step" data-reveal>
+              <span class="sequence-time">00.0 s</span>
+              <h3>Trigger</h3>
+              <p><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd> from any app. A second press is ignored while the sequence is running.</p>
+            </li>
+            <li class="sequence-step" data-reveal>
+              <span class="sequence-time">00.0 s</span>
+              <h3>Takeover</h3>
+              <p>A topmost, borderless window covers every display. Cursor hidden, mouse and keyboard captured.</p>
+            </li>
+            <li class="sequence-step sequence-step-kill" data-reveal>
+              <span class="sequence-time">07.6 s</span>
+              <h3>Terminate</h3>
+              <p>The audio ends. AnyDesk processes die, services stop, and four sweeps catch anything that tries to come back.</p>
+            </li>
+            <li class="sequence-step" data-reveal>
+              <span class="sequence-time">08.5 s</span>
+              <h3>Exit</h3>
+              <p>A 900 ms hold on the final frame, then the overlay closes. KillAny returns to standby.</p>
+            </li>
+          </ol>
+
+          <div class="filmstrip">
+            <figure class="frame" data-reveal>
+              <img src="assets/img/screen-1.webp" width="1280" height="720" loading="lazy" alt="Video frame showing the words Remote session detected and AnyDesk">
+              <figcaption><span>00:01</span>Remote session detected</figcaption>
+            </figure>
+            <figure class="frame" data-reveal>
+              <img src="assets/img/screen-2.webp" width="1280" height="720" loading="lazy" alt="Video frame showing the word Terminating and a progress line">
+              <figcaption><span>00:03</span>Terminating</figcaption>
+            </figure>
+            <figure class="frame" data-reveal>
+              <img src="assets/img/screen-3.webp" width="1280" height="720" loading="lazy" alt="Video frame showing the words Access revoked and AnyDesk connection terminated">
+              <figcaption><span>00:06</span>Access revoked</figcaption>
+            </figure>
+          </div>
+
+          <p class="footnote">* Stock timings: 7.6 s SFX, 8.3 s video. Replace the SFX and the whole sequence re-times itself. A long video loops; a short one holds its final frame.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="customize" aria-labelledby="customize-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">04</span>
+          <span class="rail-label">Customize</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="customize-title">Bring your<br>own panic.</h2>
+            <p class="section-lede">The stock sequence was made for KillAny. Swap the clip, the sound, or the hotkeys. Everything is local, and nothing is downloaded.</p>
+          </header>
+
+          <div class="custom-grid">
+            <div class="custom-copy" data-reveal>
+              <h3>Same tool. Your timing.</h3>
+              <p>Point <code>settings.json</code> at any local video and audio file. The SFX duration becomes the sequence length. If a file is missing, KillAny still kills — you just lose the show.</p>
+              <dl class="spec-list">
+                <div><dt>Hotkey</dt><dd>Ctrl + Alt + K</dd></div>
+                <div><dt>Abort hotkey</dt><dd>Ctrl + Alt + Shift + Q</dd></div>
+                <div><dt>Video</dt><dd>1280 × 720 · 30 fps · silent</dd></div>
+                <div><dt>Audio</dt><dd>48 kHz stereo · master timer</dd></div>
+                <div><dt>Displays</dt><dd>All monitors · single-screen option</dd></div>
+                <div><dt>Logging</dt><dd>Optional text log beside the exe</dd></div>
+              </dl>
+            </div>
+
+            <div class="code-panel" data-reveal>
+              <div class="code-bar">
+                <span>settings.json</span>
+                <button class="copy-button" type="button" data-copy="settings-code">Copy</button>
+              </div>
+              <pre class="code-block"><code id="settings-code">{
+  <span class="code-key">"hotkey"</span><span class="code-punct">:</span> <span class="code-string">"Ctrl+Alt+K"</span>,
+  <span class="code-key">"exitHotkey"</span><span class="code-punct">:</span> <span class="code-string">"Ctrl+Alt+Shift+Q"</span>,
+  <span class="code-key">"sound"</span><span class="code-punct">:</span> <span class="code-string">"assets/anykillersfx.mp3"</span>,
+  <span class="code-key">"video"</span><span class="code-punct">:</span> <span class="code-string">"assets/antiany.mp4"</span>,
+  <span class="code-key">"volume"</span><span class="code-punct">:</span> <span class="code-number">100</span>,
+  <span class="code-key">"muteVideo"</span><span class="code-punct">:</span> <span class="code-number">true</span>,
+  <span class="code-key">"allMonitors"</span><span class="code-punct">:</span> <span class="code-number">true</span>,
+  <span class="code-key">"log"</span><span class="code-punct">:</span> <span class="code-number">true</span>
+}</code></pre>
+              <p class="code-note">Relative paths resolve next to the exe. Absolute paths work too.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify" aria-labelledby="verify-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">05</span>
+          <span class="rail-label">Verify</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="verify-title">Don't trust the exe.<br>Read the source.</h2>
+            <p class="section-lede">KillAny is unsigned, and anything that terminates remote-access software will make antivirus twitch. That is expected. The archive ships the full source; every release ships a SHA-256. Verify both before you run it.</p>
+          </header>
+
+          <div class="verify-grid">
+            <div class="code-panel terminal" data-reveal>
+              <div class="code-bar">
+                <span>PowerShell / x64</span>
+                <button class="copy-button" type="button" data-copy="verify-commands">Copy</button>
+              </div>
+              <pre class="code-block terminal-code"><code id="verify-commands"><span class="prompt">PS&gt;</span> Get-FileHash .\KillAny-portable.zip `
+     -Algorithm SHA256
+<span class="prompt">PS&gt;</span> Expand-Archive .\KillAny-portable.zip `
+     -DestinationPath .\KillAny
+<span class="prompt">PS&gt;</span> Get-ChildItem .\KillAny\source -Recurse
+<span class="prompt">PS&gt;</span> dotnet build .\KillAny\source\KillAny.csproj `
+     -c Release</code></pre>
+            </div>
+
+            <div class="verify-side" data-reveal>
+              <ol class="verify-list">
+                <li>
+                  <span class="verify-num">01</span>
+                  <div>
+                    <h3>Match the hash</h3>
+                    <p>Compare the archive with <code>SHA256SUMS.txt</code> on the release page, or with the values below.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="verify-num">02</span>
+                  <div>
+                    <h3>Read the source</h3>
+                    <p>The complete C#/WPF source sits in <code>source\</code>. No hidden build step, no bundled binaries.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="verify-num">03</span>
+                  <div>
+                    <h3>Rebuild it</h3>
+                    <p>With the .NET 10 SDK, the included project builds the same program on your own machine.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <details class="checksums">
+                <summary>v1.1.0 SHA-256 checksums</summary>
+                <div class="checksum-row">
+                  <span class="checksum-name">Portable</span>
+                  <code id="hash-portable">786F17E38FBC43FAD77519D6C2A3866D517B28CECE138EDF48809F7885E42503</code>
+                  <button class="copy-button" type="button" data-copy="hash-portable">Copy</button>
+                </div>
+                <div class="checksum-row">
+                  <span class="checksum-name">Lite</span>
+                  <code id="hash-lite">B99EB14535334C6AAD9088EBEFF5C6DCA0E5ACAA41942E953CE4446AA889489E</code>
+                  <button class="copy-button" type="button" data-copy="hash-lite">Copy</button>
+                </div>
+              </details>
+
+              <div class="unsigned-note">
+                <span class="unsigned-stamp" aria-hidden="true">Unsigned</span>
+                <p>No code-signing certificate yet. The hash and the source are the proof — not a green checkmark from Windows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="shell section-grid">
+        <aside class="section-rail" aria-hidden="true">
+          <span class="rail-num">06</span>
+          <span class="rail-label">FAQ</span>
+        </aside>
+        <div class="section-body">
+          <header class="section-intro" data-reveal>
+            <h2 id="faq-title">Straight<br>answers.</h2>
+            <p class="section-lede">Including the ones that make the tool sound less impressive. That is the point.</p>
+          </header>
+
+          <div class="faq-list" data-reveal>
+            <details>
+              <summary>Is KillAny malware?</summary>
+              <p>No. It is a local utility that terminates AnyDesk on the machine it runs on. No network code, no persistence, no kernel component. Antivirus heuristics can still flag process-killing tools; that is a known false-positive pattern. The source is in every archive.</p>
+            </details>
+            <details>
+              <summary>Does it kill AnyDesk on the remote side?</summary>
+              <p>No. It kills AnyDesk on the machine where it runs. The connection drops because your side disappears; the other machine keeps doing whatever it was doing.</p>
+            </details>
+            <details>
+              <summary>Why does it need administrator rights?</summary>
+              <p>Stopping a Windows service and terminating processes owned by other users requires elevation. KillAny also enables <code>SeDebugPrivilege</code> at startup for the same reason.</p>
+            </details>
+            <details>
+              <summary>Does it block AnyDesk permanently?</summary>
+              <p>No. It ends the current processes and stops the service. AnyDesk can be relaunched, reinstalled, or started by another admin. It is a kill switch, not a firewall or an uninstaller.</p>
+            </details>
+            <details>
+              <summary>Will the person on the other end see the sequence?</summary>
+              <p>Maybe. If they are watching the screen when you trigger it, they will see the overlay for the fraction of a second before the process dies. It is not a stealth feature.</p>
+            </details>
+            <details>
+              <summary>What if I press it by accident?</summary>
+              <p>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Q</kbd> before the sequence ends. That aborts the presentation, closes the overlay, and exits KillAny with AnyDesk untouched. A normal finish kills it.</p>
+            </details>
+            <details>
+              <summary>Can I use my own video and sound?</summary>
+              <p>Yes. Point <code>sound</code> and <code>video</code> in <code>settings.json</code> at any local files. The SFX duration becomes the sequence length. Long video loops; short video holds its last frame. If both are missing, the kill is instant.</p>
+            </details>
+            <details>
+              <summary>Does it start with Windows?</summary>
+              <p>No. There is no startup entry, scheduled task, or service. Launch it yourself, or add a shortcut to your Startup folder if that is how you want to run it.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download" aria-labelledby="download-title">
+      <div class="shell">
+        <div class="download-head" data-reveal>
+          <div>
+            <p class="kicker kicker-dark">07 / Download</p>
+            <h2 id="download-title">Keep the<br>exit close.</h2>
+          </div>
+          <div class="download-head-side">
+            <p class="download-lede">Download it now, unpack it somewhere sensible, and forget it exists. The worst time to look for a kill switch is during the session.</p>
+            <p class="download-stamp" aria-hidden="true">
+              <span class="stamp-title">Keep a copy</span>
+              <span class="stamp-meta">v1.1.0 / offline</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid" data-reveal>
+          <a class="download-card download-card-primary" href="https://github.com/crabbycrabb1111/anykill/releases/latest/download/KillAny-portable.zip">
+            <span class="download-top">
+              <span class="download-name">Portable</span>
+              <span class="download-badge">Recommended</span>
+            </span>
+            <span class="download-desc">Includes the .NET runtime. No install, no setup, no leftovers.</span>
+            <span class="download-bottom">
+              <span class="download-size">55 MB · v1.1.0 · x64</span>
+              <span class="download-arrow" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="download-card" href="https://github.com/crabbycrabb1111/anykill/releases/latest/download/KillAny-lite.zip">
+            <span class="download-top">
+              <span class="download-name">Lite</span>
+              <span class="download-badge download-badge-quiet">2 MB</span>
+            </span>
+            <span class="download-desc">For machines that already have the .NET 10 Desktop Runtime.</span>
+            <span class="download-bottom">
+              <span class="download-size">Requires .NET 10 · x64</span>
+              <span class="download-arrow" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <div class="download-foot" data-reveal>
+          <p>Both archives include the complete source under <code>source\</code> and a README with the same instructions.</p>
+          <div class="download-links">
+            <a href="https://github.com/crabbycrabb1111/anykill/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a>
+            <a href="https://github.com/crabbycrabb1111/anykill/releases">All releases</a>
+            <a href="https://github.com/crabbycrabb1111/anykill/blob/main/CHANGELOG.md">Changelog</a>
+          </div>
+        </div>
+
+        <p class="download-disclaimer">Windows 10 / 11 x64 · Administrator required · MIT licensed · Use only on machines you own or administer.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="KillAny, back to top">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-word">KillAny</span>
+        </a>
+        <p>A local kill switch for AnyDesk on Windows. No drivers, no telemetry, no accounts.</p>
+        <p class="footer-version">v1.1.0 · <a href="https://github.com/crabbycrabb1111/anykill/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Product</h2>
+        <a href="#download">Download</a>
+        <a href="#start">Quickstart</a>
+        <a href="#sequence">Sequence</a>
+        <a href="#customize">Customize</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="https://github.com/crabbycrabb1111/anykill" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/crabbycrabb1111/anykill/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/crabbycrabb1111/anykill/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/crabbycrabb1111/anykill/discussions" target="_blank" rel="noopener">Discussions</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Security</h2>
+        <a href="#verify">Verify a build</a>
+        <a href="https://github.com/crabbycrabb1111/anykill/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a>
+        <a href="https://github.com/crabbycrabb1111/anykill/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+      </div>
+    </div>
+
+    <div class="shell footer-bottom">
+      <p>© 2026 KillAny contributors. MIT licensed.</p>
+      <p class="footer-legal">KillAny is an independent open-source project. Not affiliated with AnyDesk Software GmbH. AnyDesk is a trademark of AnyDesk Software GmbH.</p>
+      <p class="footer-note">No analytics. No third-party fonts. No cookies.</p>
+    </div>
+  </footer>
+
+  <div class="takeover" id="takeover" role="dialog" aria-modal="true" aria-label="KillAny sequence preview" hidden>
+    <video class="takeover-video" id="takeover-video" poster="assets/media/poster.jpg" playsinline preload="metadata" aria-label="Fullscreen preview of the KillAny default sequence">
+      <source src="assets/media/sequence.mp4" type="video/mp4">
+    </video>
+    <div class="takeover-top" aria-hidden="true">
+      <span>KillAny / sequence preview</span>
+      <span class="takeover-sim">Simulation</span>
+    </div>
+    <div class="takeover-hint" id="takeover-hint" aria-hidden="true">Esc to exit</div>
+    <span class="takeover-flash" id="takeover-flash" aria-hidden="true"></span>
+    <button class="takeover-exit" id="takeover-exit" type="button" aria-label="Exit fullscreen preview">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="takeover-end" id="takeover-end" hidden>
+      <p class="takeover-end-kicker">Sequence complete</p>
+      <h2>Access revoked.</h2>
+      <p>This was a preview. No processes were terminated on your machine.</p>
+      <div class="takeover-end-actions">
+        <button class="button button-paper" id="takeover-replay" type="button">Replay</button>
+        <button class="button button-outline" id="takeover-close" type="button">Exit</button>
+      </div>
+    </div>
+    <audio id="takeover-audio" src="assets/media/sequence-sfx.mp3" preload="metadata"></audio>
+  </div>
+
+  <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

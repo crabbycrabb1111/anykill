@@ -1,0 +1,5 @@
+# Netlify configuration for the KillAny site in site/.
+# Static site: no framework and no build step.
+
+[build]
+  publish = "site/public"

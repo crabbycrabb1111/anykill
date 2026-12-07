@@ -3,6 +3,8 @@
 *.png binary
 *.gif binary
 *.jpg binary
+*.webp binary
+*.woff2 binary
 *.mp4 binary
 *.mp3 binary
 *.zip binary

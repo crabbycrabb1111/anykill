@@ -5,6 +5,7 @@ dist-standalone/
 *.zip
 SHA256SUMS.txt
 .tmp/
+.netlify/
 .vs/
 *.user
 *.suo

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anykill-site.netlify.app/sitemap.xml
